@@ -286,8 +286,24 @@ namespace WebAPI.Fakes
 }
 ```
 ### Middleware implementation
-In the Middleware we need to implement the methods that are checked by the Pact 
-The following code is implementing our **Middleware**:
+In the **Middleware** we need to implement the methods that are checked by the **Pact file**.
+
+The **Given**("Some value") parameter corresponds to **Actions** performed by **Middleware**, therefore we should implement a list of **Requested actions** with the custom actions, like creating fake data.
+
+**Given({requested action})** -> action to execute implemented by this code:
+```C#
+private readonly IDictionary<string, Action> _providerStates;
+public ProviderStateMiddleware(RequestDelegate next)
+{
+    _providerStates = new Dictionary<string, Action>
+    {
+        {
+            "Some value", () => { } //We are not creating any data, therefore using empty action handle 
+        }
+    };
+}
+```
+The following code is implementing our **Middleware** in full:
 ```C#
 namespace WebAPI.Middleware
 {
@@ -349,6 +365,98 @@ namespace WebAPI.Middleware
                     Console.WriteLine(e);
                 }
             }
+        }
+    }
+}
+```
+### Provider side simple pact test
+First we need to configure our **WebHost**, where our **API** with **fake** data is going to be hosted.
+### WebHost configuration
+In the **constructor** of our test put the following code to use **TestStartup**:
+```C#
+_webHost = WebHost.CreateDefaultBuilder()
+                .UseUrls(_ServiceUri)
+                .UseStartup<TestStartup>()
+                .Build();
+```
+### Verify pact
+PactVerifier provided by PactNet has the following parameters required for the test:
+1. **ProviderState** - the entry point in our fake API for the tests
+1. **ServiceProvider** - the **name** of the **provider** configured in {**HasPactWith**} in the **Consumer pact test** or {**povider**}->{**name**} in the **Pact file**
+1. **HonoursPactWith** - **name** of the **Consumer**
+1. **PactUri** - uri to the pact file. File location in our case, but can be an actual url of the hosted Pact file
+
+```C#
+new PactVerifier(pactConfig)
+                .ProviderState($"{_ServiceUri}/provider-states")
+                .ServiceProvider("otherApi", _ServiceUri)
+                .HonoursPactWith("Values")
+                .PactUri(@".\pact\values-otherapi.json")
+```
+### Verify function
+To call the Verification of our API against pact file use **Verify()** function.
+### Full provider test code
+The full code of the pact test on Consumer side:
+```C#
+namespace PactTest
+{
+    public class ValuesApiTests: IDisposable
+    {
+        private readonly ITestOutputHelper _output;
+        private readonly IWebHost _webHost;
+        private string _ServiceUri { get; }
+
+        public ValuesApiTests(ITestOutputHelper output)
+        {
+            _output = output;
+            _ServiceUri = "http://localhost:9000";
+
+            _webHost = WebHost.CreateDefaultBuilder()
+                .UseUrls(_ServiceUri)
+                .UseStartup<TestStartup>()
+                .Build();
+            _webHost.Start();
+        }
+
+        [Fact]
+        public async Task Pact_Should_Be_Verified()
+        {
+            var pactConfig = new PactVerifierConfig
+            {
+                Outputters = new List<IOutput>
+                    {
+                        new XUnitOutputter(_output)
+                    },
+                Verbose = true
+            };
+            
+            new PactVerifier(pactConfig)
+                .ProviderState($"{_ServiceUri}/provider-states")
+                .ServiceProvider("otherApi", _ServiceUri)
+                .HonoursPactWith("Values")
+                .PactUri(@".\pact\values-otherapi.json")
+                .Verify();
+        }
+
+        private bool disposedValue;
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+                    _webHost.StopAsync().GetAwaiter().GetResult();
+                    _webHost.Dispose();
+                }
+
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
         }
     }
 }
