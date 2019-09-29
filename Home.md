@@ -286,6 +286,7 @@ namespace WebAPI.Fakes
 }
 ```
 ### Middleware implementation
+In the Middleware we need to implement the methods that are checked by the Pact 
 The following code is implementing our **Middleware**:
 ```C#
 namespace WebAPI.Middleware
@@ -301,10 +302,6 @@ namespace WebAPI.Middleware
             _next = next;
             _providerStates = new Dictionary<string, Action>
             {
-                {
-                    "There is no data",
-                    () => { }
-                },
                 {
                     "Some value",
                     () => { }
