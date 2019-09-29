@@ -90,3 +90,15 @@ By default when you run an API project you should see the following output in yo
 ```Json
 {"stringParam":"str","numberParam":1}
 ```
+
+## Pact tests
+### Consumer side
+To implement **Consumer** side pact tests we should include **PactNet (<=2.4.7)** in your test project and also you need to include **PactNet library** for your environment **PactNet.OSX/PactNet.Windows/PactNet.Linux**
+
+Pact tests are running with Ruby server therefore we will need to configure the Mock of our service which will be used inside.
+Also, some pact specific parameters needs to be configured for the pact output.
+### Pact specific parameters
+1. **SpecificationVersion** - a version of the Pact files/pact specific data structure inside of the pact file
+1. **PactDir** - a location of the pact files after successful pact tests
+1. **ServiceConsumer** - name of the consumer
+1. **HasPactWith** - name of the provider agains which we are running the tests
