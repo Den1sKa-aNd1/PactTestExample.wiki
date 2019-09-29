@@ -54,3 +54,34 @@ namespace WebAPI.Services
     }
 }
 ```
+
+### Startup configuration
+In the **ConfigureServices** part of your **Startup.cs** add link between service implementation and interface using a custom method, that can be overwritten for the test run
+```C#
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+    ConfigureAdittionalServices(services); // custom method for linking services, will be overwritten in test
+}
+```
+Implementation of the custom service linking
+```C#
+public virtual void ConfigureAdittionalServices(IServiceCollection services)
+{
+    services.AddScoped<IValuesService, ValuesService>();
+}
+```
+### Add custom Middleware code to the configuration
+Custom **Middleware** will provide an implementation of the overwrite for the **Mocked Http requests** in the tests (as the service doesn't need to hit actual endpoints for the tests)
+```C#
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+///
+   AddMiddleware(app);
+///
+}
+```
+**Implement adding of the custom middleware**
+```C#
+public virtual void AddMiddleware(IApplicationBuilder app) { }
+```
