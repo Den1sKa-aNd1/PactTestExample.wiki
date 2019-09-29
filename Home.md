@@ -102,3 +102,48 @@ Also, some pact specific parameters needs to be configured for the pact output.
 1. **PactDir** - a location of the pact files after successful pact tests
 1. **ServiceConsumer** - name of the consumer
 1. **HasPactWith** - name of the provider agains which we are running the tests
+### API Provider Mock
+The following code will implement the config the pact configuration
+```C#
+namespace PactTest
+{
+    public class ValuesApiMock: IDisposable
+    {
+        private readonly IPactBuilder _pactBuilder;
+        public IMockProviderService MockProviderService { get; }
+        public readonly int ServicePort = 9222;
+
+        public string ServiceUri => $"http://localhost:{ServicePort}";
+
+        public ValuesApiMock()
+        {
+            var pactConfig = new PactConfig
+            {
+                SpecificationVersion = "2.0.0",
+                PactDir = @"..\..\..\pact",
+                LogDir = @".\pact_logs"
+            };
+            _pactBuilder = new PactBuilder(pactConfig)
+                .ServiceConsumer("Values")
+                .HasPactWith("otherApi");
+
+            MockProviderService = _pactBuilder.MockService(ServicePort, new JsonSerializerSettings
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver()
+            });
+        }
+        void IDisposable.Dispose()
+        {
+            _pactBuilder.Build();
+        }
+    }
+}
+```
+### Important step
+The Build() function of the PactBuilder is a function that actually creates the pact files
+```C#
+void IDisposable.Dispose()
+{
+    _pactBuilder.Build();
+}
+```
