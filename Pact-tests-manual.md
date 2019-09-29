@@ -248,7 +248,7 @@ As a result of the test we should get a build **Pact file** named as **{ServiceC
 ### Implement TestStartup
 For the consumer pact tests we should implement our Middleware that will Mock the HttpRequests and inject Fake service provider instead of the real one
 
-Create a TestSturtup.cs with the following code:
+Create a **TestSturtup.cs** with the following code:
 ```C#
 namespace WebAPI
 {
