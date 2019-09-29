@@ -461,3 +461,7 @@ namespace PactTest
     }
 }
 ```
+### Run the tests
+The successful result of the Provider side test will determine that Provider(Our API implementation) is honouring: 1. All the **Http requests** required by consumer
+2. All the **Http responses** required by consumer
+3. Provides the **correct data types** required by consumer
