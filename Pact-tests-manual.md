@@ -101,8 +101,9 @@ Also, some pact specific parameters needs to be configured for the pact output.
 1. **SpecificationVersion** - a version of the Pact files/pact specific data structure inside of the pact file
 1. **PactDir** - a location of the pact files after successful pact tests
 1. **ServiceConsumer** - name of the consumer
-1. **HasPactWith** - name of the provider agains which we are running the tests
+1. **HasPactWith** - name of the provider against which we are running the tests
 ### API Provider Mock
+
 The following code will implement the config the pact configuration
 ```C#
 namespace PactTest
@@ -149,6 +150,7 @@ void IDisposable.Dispose()
 ```
 ### First consumer test implementation
 **Pact test**
+
 In the test we should configure:
 1. **Given** - a text representation for the Pact file of what is going to be tested
 1. **UponReceiving** - a text representation for the Pact file of what type of Request is sent
@@ -157,7 +159,8 @@ In the test we should configure:
 
 **PactNet Specification 2.0** provides a method **Match.Type**, that provides an implementation of the checks against **types** rather than actual values. In most cases **Consumer** will not need to check the response for a **specific value**, it only cares that **required type** of the response is returned.
 
-At the end of the test we need to check that on our request we are actually getting what we are expecting. This is done via the **VerifyInteractions()** method;
+At the end of the test we need to check that on our request we are actually getting what we are expecting. This is done via the **VerifyInteractions()** method.
+
 **The full implementation of the first pact test**
 ```C#
 namespace PactTest
