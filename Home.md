@@ -140,10 +140,61 @@ namespace PactTest
 }
 ```
 ### Important step
-The Build() function of the PactBuilder is a function that actually creates the pact files
+The **Build()** function of the **PactBuilder** is a function that actually creates the pact files.
 ```C#
 void IDisposable.Dispose()
 {
     _pactBuilder.Build();
+}
+```
+### First consumer test implementation
+**Pact test**
+In the test we should configure:
+1. **Given** - a text representation for the Pact file of what is going to be tested
+1. **UponReceiving** - a text representation for the Pact file of what type of Request is sent
+1. **With** - a configuration, containing **HttpMethod**, and a url **Path**
+1. **WillRespondWith** - a configuration of the expected response, containing **Status**, **Headers** and a **Body**
+**PactNet Specification 2.0** provides a method **Match.Type**, that provides an implementation of the checks against **types** rather than actual values. In most cases **Consumer** will not need to check the response for a **specific value**, it only cares that **required type** of the response is returned.
+
+At the end of the test we need to check that on our request we are actually getting what we are expecting. This is done via the **VerifyInteractions()** method;
+**The full implementation of the first pact test**
+```C#
+namespace PactTest
+{
+    public class ValuesPactTest: IClassFixture<ValuesApiMock>
+    {
+        private readonly IMockProviderService _mockProviderService;
+        private readonly string _serviceUri;
+        public ValuesPactTest(ValuesApiMock fixture)
+        {
+            _mockProviderService = fixture.MockProviderService;
+            _mockProviderService.ClearInteractions();
+            _serviceUri = fixture.ServiceUri;
+        }
+
+        [Fact]
+        public async Task Given_Valid_Id_Should_Return_Dto()
+        {
+            _mockProviderService
+                .Given("Some value")
+                .UponReceiving("A GET Request")
+                .With(new ProviderServiceRequest
+                {
+                    Method = HttpVerb.Get,
+                    Path = "/api/values"
+                })
+                .WillRespondWith(new ProviderServiceResponse
+                {
+                    Status = 200,
+                    Headers = new Dictionary<string, object>
+                    {
+                        { "Content-Type", "application/json; charset=utf-8" }
+                    },
+                    Body = Match.Type(new { NumberParam = 888, StringParam = "fake"})
+                });
+            
+            _mockProviderService.VerifyInteractions();
+        }
+    }
 }
 ```
