@@ -154,6 +154,7 @@ In the test we should configure:
 1. **UponReceiving** - a text representation for the Pact file of what type of Request is sent
 1. **With** - a configuration, containing **HttpMethod**, and a url **Path**
 1. **WillRespondWith** - a configuration of the expected response, containing **Status**, **Headers** and a **Body**
+
 **PactNet Specification 2.0** provides a method **Match.Type**, that provides an implementation of the checks against **types** rather than actual values. In most cases **Consumer** will not need to check the response for a **specific value**, it only cares that **required type** of the response is returned.
 
 At the end of the test we need to check that on our request we are actually getting what we are expecting. This is done via the **VerifyInteractions()** method;
@@ -196,5 +197,47 @@ namespace PactTest
             _mockProviderService.VerifyInteractions();
         }
     }
+}
+```
+### First test result
+As a result of the test we should get a build **Pact file** named as **{ServiceConsumer}-{HasPactWith}.json** in the configured **PactDir**, which will look like this:
+```Json
+{
+  "consumer": {
+    "name": "Values"
+  },
+  "provider": {
+    "name": "otherApi"
+  },
+  "interactions": [
+    {
+      "description": "A GET Request",
+      "providerState": "Some value",
+      "request": {
+        "method": "get",
+        "path": "/api/values"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "numberParam": 888,
+          "stringParam": "fake"
+        },
+        "matchingRules": {
+          "$.body": {
+            "match": "type"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  }
 }
 ```
