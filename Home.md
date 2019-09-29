@@ -85,3 +85,8 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 ```C#
 public virtual void AddMiddleware(IApplicationBuilder app) { }
 ```
+### Run the API project locally
+By default when you run an API project you should see the following output in your browser
+```Json
+{"stringParam":"str","numberParam":1}
+```
