@@ -26,6 +26,10 @@
 This repo contains a complete simple solution with pact testing implementation of the consumer and provider sides.
 
 ## What is pact test
+Pact is a code-first tool for testing HTTP and message integrations using contract tests. Contract tests assert that inter-application messages conform to a shared understanding that is documented in a contract. Without contract testing, the only way to ensure that applications will work correctly together is by using expensive and brittle integration tests.
+
+In simple word **Pact** -> is a **file** (contract), which determines the **Http requests**(GET, POST etc.) from **Consumer** Api and **Http responses** from **Provider** Api.
+ 
 ## WebAPI/Pact Provider
 As an example WebAPI contains a simple controller with a simple service call.
 
