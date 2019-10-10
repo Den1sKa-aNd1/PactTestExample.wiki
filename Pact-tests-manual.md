@@ -3,23 +3,23 @@
     * [Startup configuration](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#startup-configuration)
     * [Add custom Middleware code to the configuration](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#add-custom-middleware-code-to-the-configuration)
     * [Run the API project locally](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#run-the-api-project-locally)
-1. [Pact tests]
-1. [Consumer side]
-    * Pact specific parameters
-    * API Provider Mock
-    * Important step
-    * First consumer test implementation
-    * First test result
-1. [Provider Pact Tests]
-    * Implement TestStartup
-    * **FakeValueServise** implementation
-    * Middleware implementation
-    * Provider side simple pact test
-    * WebHost configuration
-    * Verify pact
-    * Verify function
-    * Full provider test code
-    * Run the tests
+1. [Pact tests](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#pact-tests)
+1. [Consumer side](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#consumer-side)
+    * [Pact specific parameters](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#pact-specific-parameters)
+    * [API Provider Mock](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#api-provider-mock)
+    * [Important step](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#important-step)
+    * [First consumer test implementation](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#first-consumer-test-implementation)
+    * [First test result](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#first-test-result)
+1. [Provider Pact Tests](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#provider-pact-tests)
+    * [Implement TestStartup](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#implement-teststartup)
+    * [FakeValueServise implementation](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#fakevalueservise-implementation)
+    * [Middleware implementation](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#middleware-implementation)
+    * [Provider side simple pact test](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#provider-side-simple-pact-test)
+    * [WebHost configuration](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#webhost-configuration)
+    * [Verify pact](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#verify-pact)
+    * [Verify function](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#verify-function)
+    * [Full provider test code](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#full-provider-test-code)
+    * [Run the tests](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#run-the-tests)
 
 # **Pact testing manual**
 This repo contains a complete simple solution with pact testing implementation of the consumer and provider sides.
