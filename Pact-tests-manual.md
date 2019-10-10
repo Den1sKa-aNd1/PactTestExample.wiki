@@ -125,7 +125,10 @@ By default when you run an API project you should see the following output in yo
 
 ## Pact tests
 ### Consumer side
-To implement **Consumer** side pact tests we should include **PactNet (<=2.4.7)** in your test project and also you need to include **PactNet library** for your environment **PactNet.OSX/PactNet.Windows/PactNet.Linux**
+To implement **Consumer** side pact tests we should include **PactNet (<=2.4.7)** [Pact Nuget Source](https://www.nuget.org/packages/PactNet/) in your test project and also you need to include **PactNet library** for your environment:
+* **PactNet.OSX**[Pact OSX Nuget Source](https://www.nuget.org/packages/PactNet.OSX/)
+* **PactNet.Windows**[Pact Windows Nuget Source](https://www.nuget.org/packages/PactNet.Windows/)
+* **PactNet.Linux.x64**[Pact Linux Nuget Source](https://www.nuget.org/packages/PactNet.Linux.x64/)
 
 Pact tests are running with Ruby server therefore we will need to configure the Mock of our service which will be used inside.
 Also, some pact specific parameters needs to be configured for the pact output.
