@@ -1,8 +1,8 @@
 **In this wiki:**
-1. [WebAPI/Pact Provider] (https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#webapipact-provider)
-    * [Startup configuration] https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#startup-configuration
-    * Add custom Middleware code to the configuration (https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#add-custom-middleware-code-to-the-configuration)
-    * Run the API project locally (https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#run-the-api-project-locally)
+1. [WebAPI/Pact Provider](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#webapipact-provider)
+    * [Startup configuration](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#startup-configuration)
+    * [Add custom Middleware code to the configuration](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#add-custom-middleware-code-to-the-configuration)
+    * [Run the API project locally](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#run-the-api-project-locally)
 1. [Pact tests]
 1. [Consumer side]
     * Pact specific parameters
@@ -20,6 +20,7 @@
     * Verify function
     * Full provider test code
     * Run the tests
+
 # **Pact testing manual**
 This repo contains a complete simple solution with pact testing implementation of the consumer and provider sides.
 ## WebAPI/Pact Provider
