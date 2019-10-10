@@ -21,7 +21,7 @@
     * [Verify function](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#verify-function)
     * [Full provider test code](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#full-provider-test-code)
     * [Run the tests](https://github.com/Den1sKa-aNd1/PactTestExample/wiki/Pact-tests-manual#run-the-tests)
-
+1. [Further Reading](https://docs.pact.io/)
 # **Pact testing manual**
 This repo contains a complete simple solution with pact testing implementation of the consumer and provider sides.
 
