@@ -1,3 +1,9 @@
+**In this wiki:**
+1. [WebApi Pact Provider](#webapipact-provider)
+   * [Startup configuration](#startup-configuration)
+   * [Add custom Middleware code to the configuration](add-custom-middleware-code-to-the-configuration)
+
+
 # **Pact testing manual**
 This repo contains a complete simple solution with pact testing implementation of the consumer and provider sides.
 ## WebAPI/Pact Provider
